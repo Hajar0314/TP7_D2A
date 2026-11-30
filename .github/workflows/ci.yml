@@ -12,7 +12,7 @@ on:
 
 defaults:
   run:
-    working-directory: TP/TP7
+    working-directory: TP7
 
 jobs:
   test:
