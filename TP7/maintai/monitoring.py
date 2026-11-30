@@ -11,11 +11,28 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 logger = logging.getLogger("maintai")
+
 if not logger.handlers:
-    # Une ligne par requête sur la sortie standard : docker logs la récupère
-    handler = logging.StreamHandler()
-    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
-    logger.addHandler(handler)
+    formatter = logging.Formatter(
+        "%(asctime)s %(levelname)s %(message)s"
+    )
+
+    # Affichage dans le terminal
+    console_handler = logging.StreamHandler()
+    console_handler.setFormatter(formatter)
+    logger.addHandler(console_handler)
+
+    # Enregistrement dans requests.log
+    log_dir = Path(__file__).resolve().parents[1] / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+
+    file_handler = logging.FileHandler(
+        log_dir / "requests.log",
+        encoding="utf-8"
+    )
+    file_handler.setFormatter(formatter)
+    logger.addHandler(file_handler)
+
     logger.setLevel(logging.INFO)
 
 
